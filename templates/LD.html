@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Liệu pháp miễn dịch PD-1/PD-L1 - Cách mạng trong điều trị ung thư
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #00b894;
+        --secondary: #00cec9;
+        --accent: #0984e3;
+        --highlight: #fd79a8;
+        --dark: #0f0c29;
+        --darker: #0a081c;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--darker), var(--dark));
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #00b894,
+          #00cec9,
+          #0984e3,
+          #fd79a8,
+          #00b894
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 15s ease infinite;
+        filter: blur(10px);
+        opacity: 0.6;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 184, 148, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .tagline {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(0, 184, 148, 0.2);
+        border-radius: 50px;
+        font-size: 1rem;
+        color: #00e6b8;
+        border: 1px solid rgba(0, 184, 148, 0.3);
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover .image-placeholder {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin: 25px 0 15px;
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 3px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 20px 0 10px;
+        color: var(--accent);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .highlight {
+        background: rgba(0, 184, 148, 0.1);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--highlight);
+        margin-bottom: 10px;
+      }
+
+      .stat-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .mechanism {
+        margin: 40px 0;
+      }
+
+      .mechanism-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .step-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary), var(--accent));
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .step-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--accent);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .step-number::before {
+        content: "";
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(9, 132, 227, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .step-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .step-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .drugs-container {
+        margin: 40px 0;
+      }
+
+      .drugs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .drug-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 4px solid var(--highlight);
+        transition: transform 0.3s ease;
+      }
+
+      .drug-card:hover {
+        transform: translateX(5px);
+      }
+
+      .drug-card h4 {
+        margin-bottom: 10px;
+        color: var(--highlight);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .indications {
+        margin: 40px 0;
+      }
+
+      .cancer-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .cancer-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid var(--secondary);
+      }
+
+      .cancer-card h4 {
+        margin-bottom: 10px;
+        color: var(--secondary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .comparison {
+        margin: 40px 0;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .comparison-table th {
+        background: rgba(0, 184, 148, 0.3);
+        padding: 15px;
+        text-align: left;
+        color: var(--accent);
+      }
+
+      .comparison-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .comparison-table tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .checkmark {
+        color: var(--primary);
+      }
+
+      .side-effects {
+        margin: 40px 0;
+      }
+
+      .effects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .effect-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .effect-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .effect-icon {
+        font-size: 2rem;
+        color: var(--highlight);
+        margin-bottom: 15px;
+      }
+
+      .effect-severity {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      .mild {
+        background: rgba(0, 184, 148, 0.2);
+        color: var(--primary);
+      }
+      .moderate {
+        background: rgba(253, 121, 168, 0.2);
+        color: var(--highlight);
+      }
+      .severe {
+        background: rgba(255, 107, 107, 0.2);
+        color: #ff6b6b;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .source-link:hover {
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .stats-container,
+        .mechanism-steps,
+        .drugs-grid,
+        .cancer-types,
+        .effects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .comparison-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Liệu pháp miễn dịch PD-1/PD-L1</h1>
+        <p class="subtitle">
+          Cách mạng trong điều trị ung thư - Khai thác sức mạnh hệ miễn dịch của
+          chính cơ thể
+        </p>
+        <div class="tagline">
+          Giải Nobel Y học 2018 - Bước đột phá trong điều trị ung thư
+        </div>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Liệu pháp ức chế điểm kiểm soát miễn dịch</h2>
+            <p>
+              Liệu pháp PD-1/PD-L1 là một dạng liệu pháp miễn dịch ung thư tiên
+              tiến, hoạt động bằng cách "tháo phanh" cho hệ miễn dịch, cho phép
+              các tế bào T của cơ thể nhận diện và tấn công tế bào ung thư hiệu
+              quả hơn.
+            </p>
+            <p>
+              Phát minh này đã mang về giải Nobel Y học năm 2018 cho hai nhà
+              khoa học James P. Allison và Tasuku Honjo, mở ra kỷ nguyên mới
+              trong điều trị ung thư.
+            </p>
+            <div class="highlight">
+              <p>
+                <strong>Cơ chế đột phá:</strong> Thay vì tấn công trực tiếp vào
+                tế bào ung thư như hóa trị hay xạ trị, liệu pháp PD-1/PD-L1 giúp
+                hệ miễn dịch của chính bệnh nhân nhận diện và tiêu diệt ung thư.
+              </p>
+            </div>
+          </div>
+          <div class="intro-image">
+            <div class="image-placeholder">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-shield-alt"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <div>Hình ảnh minh họa: Cơ chế PD-1/PD-L1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2>Thành tựu ấn tượng</h2>
+        <p>
+          Liệu pháp PD-1/PD-L1 đã mang lại những kết quả đáng kinh ngạc trong
+          điều trị nhiều loại ung thư:
+        </p>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-number">30+</div>
+            <div class="stat-desc">
+              Loại ung thư được FDA chấp thuận điều trị
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">40-60%</div>
+            <div class="stat-desc">Tỷ lệ đáp ứng với ung thư hắc tố di căn</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">20-30%</div>
+            <div class="stat-desc">Bệnh nhân đạt thuyên giảm lâu dài</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">2-3 năm</div>
+            <div class="stat-desc">
+              Thời gian sống thêm trung bình được cải thiện
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card mechanism">
+        <h2>Cơ chế hoạt động của PD-1/PD-L1</h2>
+        <p>
+          Liệu pháp này hoạt động dựa trên nguyên lý "tháo phanh" cho hệ miễn
+          dịch:
+        </p>
+
+        <div class="mechanism-steps">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3 class="step-title">Tế bào T truy tìm ung thư</h3>
+            <p class="step-desc">
+              Tế bào T của hệ miễn dịch tuần tra khắp cơ thể để tìm kiếm tế bào
+              bất thường, bao gồm tế bào ung thư.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3 class="step-title">Ung thư "ngụy trang"</h3>
+            <p class="step-desc">
+              Tế bào ung thư biểu hiện protein PD-L1 trên bề mặt, kết nối với
+              thụ thể PD-1 trên tế bào T.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3 class="step-title">Tín hiệu "tắt" miễn dịch</h3>
+            <p class="step-desc">
+              Khi PD-L1 gắn với PD-1, nó gửi tín hiệu "tắt" làm tế bào T mất khả
+              năng tấn công tế bào ung thư.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h3 class="step-title">Thuốc ức chế can thiệp</h3>
+            <p class="step-desc">
+              Thuốc ức chế PD-1/PD-L1 ngăn chặn sự kết nối này, "tháo phanh" cho
+              tế bào T.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">5</div>
+            <h3 class="step-title">Tế bào T tấn công</h3>
+            <p class="step-desc">
+              Tế bào T được kích hoạt trở lại, nhận diện và tiêu diệt hiệu quả
+              tế bào ung thư.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">6</div>
+            <h3 class="step-title">Trí nhớ miễn dịch</h3>
+            <p class="step-desc">
+              Hệ miễn dịch ghi nhớ tế bào ung thư, cung cấp khả năng bảo vệ lâu
+              dài chống tái phát.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Điểm đột phá:</strong> Khác với các phương pháp truyền
+            thống, liệu pháp PD-1/PD-L1 không trực tiếp tiêu diệt tế bào ung thư
+            mà giúp hệ miễn dịch của chính bệnh nhân thực hiện nhiệm vụ này.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card drugs-container">
+        <h2>Các thuốc ức chế PD-1/PD-L1 chính</h2>
+        <p>
+          Một số thuốc ức chế điểm kiểm soát miễn dịch đã được FDA chấp thuận:
+        </p>
+
+        <div class="drugs-grid">
+          <div class="drug-card">
+            <h4><i class="fas fa-syringe"></i> Pembrolizumab (Keytruda)</h4>
+            <p>
+              Ức chế PD-1, được chấp thuận cho nhiều loại ung thư bao gồm ung
+              thư phổi, hắc tố, dạ dày, đầu cổ.
+            </p>
+          </div>
+
+          <div class="drug-card">
+            <h4><i class="fas fa-pills"></i> Nivolumab (Opdivo)</h4>
+            <p>
+              Ức chế PD-1, sử dụng cho ung thư phổi, hắc tố, thận, gan, lymphoma
+              Hodgkin.
+            </p>
+          </div>
+
+          <div class="drug-card">
+            <h4><i class="fas fa-capsules"></i> Atezolizumab (Tecentriq)</h4>
+            <p>
+              Ức chế PD-L1, được dùng cho ung thư phổi, bàng quang, vú
+              triple-negative.
+            </p>
+          </div>
+
+          <div class="drug-card">
+            <h4><i class="fas fa-tablets"></i> Durvalumab (Imfinzi)</h4>
+            <p>
+              Ức chế PD-L1, chủ yếu cho ung thư phổi không tế bào nhỏ giai đoạn
+              III.
+            </p>
+          </div>
+
+          <div class="drug-card">
+            <h4><i class="fas fa-prescription"></i> Avelumab (Bavencio)</h4>
+            <p>
+              Ức chế PD-L1, sử dụng cho ung thư tế bào Merkel và ung thư bàng
+              quang.
+            </p>
+          </div>
+
+          <div class="drug-card">
+            <h4><i class="fas fa-stethoscope"></i> Cemiplimab (Libtayo)</h4>
+            <p>Ức chế PD-1, chuyên cho ung thư biểu mô tế bào vảy da di căn.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card indications">
+        <h2>Chỉ định điều trị</h2>
+        <p>Liệu pháp PD-1/PD-L1 được chấp thuận cho nhiều loại ung thư:</p>
+
+        <div class="cancer-types">
+          <div class="cancer-card">
+            <h4><i class="fas fa-lungs"></i> Ung thư phổi</h4>
+            <p>
+              Ung thư phổi không tế bào nhỏ (NSCLC) với biểu hiện PD-L1 ≥1%, cả
+              giai đoạn di căn và giai đoạn sớm.
+            </p>
+          </div>
+
+          <div class="cancer-card">
+            <h4><i class="fas fa-sun"></i> Ung thư hắc tố</h4>
+            <p>
+              Ung thư hắc tố di căn hoặc không thể phẫu thuật, cả trước và sau
+              điều trị phẫu thuật.
+            </p>
+          </div>
+
+          <div class="cancer-card">
+            <h4><i class="fas fa-bladder"></i> Ung thư bàng quang</h4>
+            <p>
+              Ung thư biểu mô niệu quản không thể phẫu thuật hoặc di căn, đặc
+              biệt khi không đáp ứng hóa trị.
+            </p>
+          </div>
+
+          <div class="cancer-card">
+            <h4><i class="fas fa-kidney"></i> Ung thư thận</h4>
+            <p>
+              Ung thư tế bào thận tiến triển, thường kết hợp với các liệu pháp
+              nhắm trúng đích khác.
+            </p>
+          </div>
+
+          <div class="cancer-card">
+            <h4><i class="fas fa-head-side-mask"></i> Ung thư đầu cổ</h4>
+            <p>
+              Ung thư tế bào vảy vùng đầu cổ tái phát hoặc di căn sau hóa trị
+              platinum.
+            </p>
+          </div>
+
+          <div class="cancer-card">
+            <h4><i class="fas fa-dna"></i> Ung thư đại trực tràng</h4>
+            <p>
+              Ung thư đại trực tràng di căn với đặc điểm MSI-H/dMMR (khuyết tật
+              sửa chữa sai hỏng).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card comparison">
+        <h2>So sánh với phương pháp điều trị truyền thống</h2>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Liệu pháp PD-1/PD-L1</th>
+              <th>Hóa trị truyền thống</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cơ chế tác dụng</td>
+              <td>
+                <i class="fas fa-check checkmark"></i> Kích hoạt hệ miễn dịch
+              </td>
+              <td>
+                <i class="fas fa-times crossmark"></i> Tiêu diệt tế bào phân
+                chia nhanh
+              </td>
+            </tr>
+            <tr>
+              <td>Thời gian đáp ứng</td>
+              <td>
+                <i class="fas fa-check checkmark"></i> Có thể kéo dài nhiều năm
+              </td>
+              <td>
+                <i class="fas fa-times crossmark"></i> Thường ngắn, dễ tái phát
+              </td>
+            </tr>
+            <tr>
+              <td>Tác dụng phải điển hình</td>
+              <td>
+                <i class="fas fa-check checkmark"></i> Viêm tự miễn (hiếm gặp
+                nặng)
+              </td>
+              <td>
+                <i class="fas fa-times crossmark"></i> Ức tủy, rụng tóc, buồn
+                nôn
+              </td>
+            </tr>
+            <tr>
+              <td>Đối tượng đáp ứng</td>
+              <td>
+                <i class="fas fa-times crossmark"></i> 15-60% tùy loại ung thư
+              </td>
+              <td>
+                <i class="fas fa-check checkmark"></i> 30-70% tùy loại ung thư
+              </td>
+            </tr>
+            <tr>
+              <td>Trí nhớ miễn dịch</td>
+              <td><i class="fas fa-check checkmark"></i> Có, bảo vệ lâu dài</td>
+              <td><i class="fas fa-times crossmark"></i> Không có</td>
+            </tr>
+            <tr>
+              <td>Chi phí</td>
+              <td><i class="fas fa-times crossmark"></i> Rất cao</td>
+              <td><i class="fas fa-check checkmark"></i> Thấp hơn</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="glass-card side-effects">
+        <h2>Tác dụng phụ và quản lý</h2>
+        <p>
+          Các tác dụng phụ của liệu pháp PD-1/PD-L1 chủ yếu liên quan đến hiện
+          tượng tự miễn:
+        </p>
+
+        <div class="effects-grid">
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-skin"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ - Trung bình</div>
+            <h4>Viêm da</h4>
+            <p>Phát ban, ngứa, khô da (30-40% bệnh nhân)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-lungs"></i>
+            </div>
+            <div class="effect-severity severe">Nghiêm trọng</div>
+            <h4>Viêm phổi</h4>
+            <p>Ho, khó thở, cần điều trị corticosteroid (5%)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-burn"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Viêm đại tràng</h4>
+            <p>Tiêu chảy, đau bụng, phân có máu (10-20%)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-tired"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ - Trung bình</div>
+            <h4>Mệt mỏi</h4>
+            <p>Mệt mỏi toàn thân, giảm năng lượng (30-40%)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-bacteria"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Viêm gan</h4>
+            <p>Tăng men gan, vàng da (5-10%)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-allergies"></i>
+            </div>
+            <div class="effect-severity severe">Nghiêm trọng</div>
+            <h4>Viêm nội tiết</h4>
+            <p>Suy tuyến yên, viêm tuyến giáp (5-10%)</p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Quản lý tác dụng phụ:</strong> Hầu hết tác dụng phụ có thể
+            kiểm soát bằng corticosteroid và các thuốc ức chế miễn dịch khác.
+            Quan trọng là phát hiện sớm và điều trị kịp thời.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Tương lai của liệu pháp miễn dịch</h2>
+        <p>
+          Liệu pháp PD-1/PD-L1 đã cách mạng hóa điều trị ung thư, mang lại hy
+          vọng cho hàng triệu bệnh nhân trên toàn thế giới. Nghiên cứu đang tiếp
+          tục phát triển các liệu pháp kết hợp và mở rộng chỉ định.
+        </p>
+        <p>
+          Hãy tham khảo ý kiến bác sĩ chuyên khoa để xác định xem liệu pháp miễn
+          dịch có phù hợp với tình trạng của bạn.
+        </p>
+
+        <a href="/" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Quay về trang chủ
+        </a>
+      </section>
+
+      <footer class="glass-card">
+        <p>
+          Bài viết được tổng hợp từ các nguồn tin cậy về ung thư và liệu pháp
+          miễn dịch.
+        </p>
+        <p>Nguồn tham khảo: <a href="#" class="source-link">#</a></p>
+        <p style="margin-top: 15px">
+          &copy; 2025 - Kiến thức Y khoa | Liệu pháp Miễn dịch
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng cho các thẻ số liệu thống kê
+      document.addEventListener("DOMContentLoaded", function () {
+        const statCards = document.querySelectorAll(".stat-card");
+
+        statCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.05)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        // Hiệu ứng cho các bước cơ chế
+        const stepCards = document.querySelectorAll(".step-card");
+
+        stepCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.boxShadow = "0 20px 40px rgba(0, 0, 0, 0.4)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.boxShadow = "0 15px 30px rgba(0, 0, 0, 0.3)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

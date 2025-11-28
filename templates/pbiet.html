@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Nốt ruồi lành tính vs ác tính – Phân biệt nhanh | Hướng dẫn chi tiết
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #00b894;
+        --secondary: #55efc4;
+        --accent: #fd79a8;
+        --warning: #e17055;
+        --safe: #00cec9;
+        --danger: #d63031;
+        --dark: #0f0c29;
+        --darker: #0a081c;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--darker), var(--dark));
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #00b894,
+          #55efc4,
+          #fd79a8,
+          #e17055,
+          #00b894
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 12s ease infinite;
+        filter: blur(10px);
+        opacity: 0.6;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .safe-card {
+        border-left: 5px solid var(--safe);
+      }
+
+      .danger-card {
+        border-left: 5px solid var(--danger);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 184, 148, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .tagline {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(0, 184, 148, 0.2);
+        border-radius: 50px;
+        font-size: 1rem;
+        color: #55efc4;
+        border: 1px solid rgba(0, 184, 148, 0.3);
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--safe));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover .image-placeholder {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin: 25px 0 15px;
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 3px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 20px 0 10px;
+        color: var(--accent);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .highlight {
+        background: rgba(0, 184, 148, 0.1);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .warning-highlight {
+        background: rgba(232, 67, 147, 0.1);
+        border-left: 4px solid var(--accent);
+      }
+
+      .comparison-section {
+        margin: 40px 0;
+      }
+
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .comparison-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-icon {
+        font-size: 2.5rem;
+      }
+
+      .safe-icon {
+        color: var(--safe);
+      }
+
+      .danger-icon {
+        color: var(--danger);
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+        color: #ffffff;
+      }
+
+      .feature-list {
+        list-style: none;
+      }
+
+      .feature-item {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feature-item:last-child {
+        border-bottom: none;
+      }
+
+      .feature-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      .safe-feature {
+        background: rgba(0, 206, 201, 0.2);
+        color: var(--safe);
+      }
+
+      .danger-feature {
+        background: rgba(214, 48, 49, 0.2);
+        color: var(--danger);
+      }
+
+      .abcde-rule {
+        margin: 40px 0;
+      }
+
+      .abcde-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .abcde-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border-top: 4px solid var(--accent);
+      }
+
+      .abcde-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .abcde-letter {
+        font-size: 3rem;
+        font-weight: bold;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .abcde-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .visual-comparison {
+        margin: 40px 0;
+      }
+
+      .comparison-images {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .comparison-item {
+        text-align: center;
+      }
+
+      .comparison-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1rem;
+      }
+
+      .self-check {
+        margin: 40px 0;
+      }
+
+      .check-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .step-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .step-number {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        line-height: 35px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .when-to-see-doctor {
+        margin: 40px 0;
+      }
+
+      .warning-signs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .warning-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid var(--warning);
+        transition: transform 0.3s ease;
+      }
+
+      .warning-card:hover {
+        transform: translateX(5px);
+      }
+
+      .warning-card h4 {
+        margin-bottom: 10px;
+        color: var(--warning);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .quick-guide {
+        margin: 40px 0;
+      }
+
+      .guide-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .guide-table th {
+        background: rgba(0, 184, 148, 0.3);
+        padding: 15px;
+        text-align: left;
+        color: var(--accent);
+      }
+
+      .guide-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .guide-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .guide-table tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .safe-mark {
+        color: var(--safe);
+        font-weight: bold;
+      }
+
+      .danger-mark {
+        color: var(--danger);
+        font-weight: bold;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .source-link:hover {
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .comparison-grid,
+        .abcde-grid,
+        .comparison-images,
+        .check-steps,
+        .warning-signs {
+          grid-template-columns: 1fr;
+        }
+
+        .guide-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Nốt ruồi lành tính vs ác tính</h1>
+        <p class="subtitle">
+          Hướng dẫn phân biệt nhanh - Bảo vệ sức khỏe làn da của bạn
+        </p>
+        <div class="tagline">Nhận biết sớm - Điều trị kịp thời</div>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Phân biệt nốt ruồi: Kiến thức quan trọng cho mọi người</h2>
+            <p>
+              Nốt ruồi là tổn thương da phổ biến, hầu hết là lành tính. Tuy
+              nhiên, một số có thể phát triển thành ung thư hắc tố - dạng ung
+              thư da nguy hiểm nhất. Việc phân biệt sớm nốt ruồi lành tính và ác
+              tính có thể cứu sống bạn.
+            </p>
+            <p>
+              Theo thống kê, khi được phát hiện ở giai đoạn sớm, ung thư hắc tố
+              có tỷ lệ chữa khỏi lên đến 99%. Ngược lại, nếu phát hiện muộn, tỷ
+              lệ sống sót sau 5 năm chỉ còn 25%.
+            </p>
+            <div class="highlight">
+              <p>
+                <strong>Quy tắc vàng:</strong> Không phải tất cả nốt ruồi đều
+                nguy hiểm, nhưng mọi thay đổi bất thường đều cần được kiểm tra
+                ngay lập tức.
+              </p>
+            </div>
+          </div>
+          <div class="intro-image">
+            <div class="image-placeholder">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-diagnoses"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <div>
+                  Hình ảnh minh họa: So sánh nốt ruồi lành tính và ác tính
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card comparison-section">
+        <h2>So sánh trực quan: Lành tính vs Ác tính</h2>
+        <p>Nhận biết sự khác biệt cơ bản giữa nốt ruồi lành tính và ác tính:</p>
+
+        <div class="comparison-grid">
+          <div class="comparison-card safe-card">
+            <div class="card-header">
+              <div class="card-icon safe-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3 class="card-title">Nốt ruồi lành tính</h3>
+            </div>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span
+                  ><strong>Hình dạng:</strong> Đối xứng, tròn hoặc oval
+                  đều</span
+                >
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span><strong>Đường viền:</strong> Rõ ràng, mịn màng</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span><strong>Màu sắc:</strong> Đồng nhất (thường là nâu)</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span><strong>Đường kính:</strong> Nhỏ hơn 6mm</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span><strong>Phát triển:</strong> Ổn định theo thời gian</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon safe-feature">
+                  <i class="fas fa-check"></i>
+                </div>
+                <span
+                  ><strong>Triệu chứng:</strong> Không ngứa, không đau, không
+                  chảy máu</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="comparison-card danger-card">
+            <div class="card-header">
+              <div class="card-icon danger-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+              <h3 class="card-title">Nốt ruồi ác tính</h3>
+            </div>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span><strong>Hình dạng:</strong> Không đối xứng, méo mó</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span
+                  ><strong>Đường viền:</strong> Không đều, răng cưa, mờ</span
+                >
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span><strong>Màu sắc:</strong> Nhiều màu, loang lổ</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span><strong>Đường kính:</strong> Lớn hơn 6mm</span>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span
+                  ><strong>Phát triển:</strong> Thay đổi nhanh về kích thước,
+                  hình dạng</span
+                >
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon danger-feature">
+                  <i class="fas fa-times"></i>
+                </div>
+                <span
+                  ><strong>Triệu chứng:</strong> Ngứa, đau, chảy máu, loét</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card abcde-rule">
+        <h2>Quy tắc ABCDE - Công cụ đánh giá nhanh</h2>
+        <p>
+          Quy tắc ABCDE giúp bạn ghi nhớ các dấu hiệu cảnh báo ung thư hắc tố:
+        </p>
+
+        <div class="abcde-grid">
+          <div class="abcde-card">
+            <div class="abcde-letter">A</div>
+            <h4 class="abcde-title">Asymmetry - Bất đối xứng</h4>
+            <p>
+              Nếu vẽ một đường qua giữa, hai nửa không giống nhau. Nốt ruồi lành
+              tính thường đối xứng.
+            </p>
+          </div>
+
+          <div class="abcde-card">
+            <div class="abcde-letter">B</div>
+            <h4 class="abcde-title">Border - Đường viền</h4>
+            <p>
+              Đường viền không đều, mờ, răng cưa. Nốt ruồi lành tính có đường
+              viền rõ ràng, đều đặn.
+            </p>
+          </div>
+
+          <div class="abcde-card">
+            <div class="abcde-letter">C</div>
+            <h4 class="abcde-title">Color - Màu sắc</h4>
+            <p>
+              Xuất hiện nhiều màu (nâu, đen, xanh, trắng, đỏ). Nốt ruồi lành
+              tính có một màu đồng nhất.
+            </p>
+          </div>
+
+          <div class="abcde-card">
+            <div class="abcde-letter">D</div>
+            <h4 class="abcde-title">Diameter - Đường kính</h4>
+            <p>
+              Lớn hơn 6mm (kích thước cục tẩy bút chì). Tuy nhiên, ung thư hắc
+              tố có thể nhỏ hơn.
+            </p>
+          </div>
+
+          <div class="abcde-card">
+            <div class="abcde-letter">E</div>
+            <h4 class="abcde-title">Evolving - Tiến triển</h4>
+            <p>
+              Thay đổi về kích thước, hình dạng, màu sắc, hoặc xuất hiện triệu
+              chứng mới theo thời gian.
+            </p>
+          </div>
+
+          <div class="abcde-card">
+            <div class="abcde-letter">!</div>
+            <h4 class="abcde-title">Ugly Duckling - Vịt con xấu xí</h4>
+            <p>
+              Nốt ruồi trông khác biệt rõ rệt so với các nốt ruồi khác trên cơ
+              thể bạn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card visual-comparison">
+        <h2>So sánh hình ảnh minh họa</h2>
+        <p>Nhận diện trực quan thông qua các đặc điểm điển hình:</p>
+
+        <div class="comparison-images">
+          <div class="comparison-item">
+            <div class="comparison-image">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-check-circle"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: 10px;
+                    color: var(--safe);
+                  "
+                ></i>
+                <div>
+                  Nốt ruồi lành tính<br />Đối xứng, viền rõ, màu đồng nhất
+                </div>
+              </div>
+            </div>
+            <h4>Đặc điểm an toàn</h4>
+          </div>
+
+          <div class="comparison-item">
+            <div class="comparison-image">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-exclamation-triangle"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: 10px;
+                    color: var(--danger);
+                  "
+                ></i>
+                <div>
+                  Nốt ruồi ác tính<br />Bất đối xứng, viền không đều, nhiều màu
+                </div>
+              </div>
+            </div>
+            <h4>Dấu hiệu nguy hiểm</h4>
+          </div>
+
+          <div class="comparison-item">
+            <div class="comparison-image">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-notes-medical"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: 10px;
+                    color: var(--warning);
+                  "
+                ></i>
+                <div>
+                  Nốt ruồi cần theo dõi<br />Có một số đặc điểm bất thường
+                </div>
+              </div>
+            </div>
+            <h4>Cần kiểm tra chuyên khoa</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card self-check">
+        <h2>Hướng dẫn tự kiểm tra tại nhà</h2>
+        <p>Thực hiện kiểm tra da toàn thân mỗi tháng một lần:</p>
+
+        <div class="check-steps">
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="step-number">1</div>
+            <h4>Đủ ánh sáng</h4>
+            <p>
+              Chọn nơi có ánh sáng tốt, sử dụng gương toàn thân và gương cầm
+              tay.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-undo"></i>
+            </div>
+            <div class="step-number">2</div>
+            <h4>Kiểm tra toàn thân</h4>
+            <p>
+              Quan sát từ đầu đến chân, không bỏ qua vùng da nào kể cả da đầu,
+              lòng bàn tay/chân.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div class="step-number">3</div>
+            <h4>Chú ý đặc biệt</h4>
+            <p>
+              Tập trung vào các nốt ruồi mới xuất hiện hoặc có thay đổi so với
+              lần kiểm tra trước.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <div class="step-number">4</div>
+            <h4>Ghi chép hình ảnh</h4>
+            <p>Chụp ảnh các nốt ruồi đáng ngờ để so sánh theo thời gian.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <div class="step-number">5</div>
+            <h4>Đo kích thước</h4>
+            <p>
+              Theo dõi sự thay đổi kích thước của nốt ruồi, đặc biệt những nốt
+              lớn hơn 6mm.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <div class="step-number">6</div>
+            <h4>Tham khảo ý kiến chuyên gia</h4>
+            <p>
+              Khi phát hiện bất kỳ dấu hiệu bất thường nào, hãy đến gặp bác sĩ
+              da liễu ngay.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card when-to-see-doctor">
+        <h2>Khi nào cần gặp bác sĩ ngay?</h2>
+        <p>Đừng chần chừ khi phát hiện các dấu hiệu cảnh báo sau:</p>
+
+        <div class="warning-signs">
+          <div class="warning-card">
+            <h4>
+              <i class="fas fa-arrows-alt-h"></i> Thay đổi kích thước nhanh
+            </h4>
+            <p>
+              Nốt ruồi phát triển nhanh chóng về kích thước trong thời gian ngắn
+              (vài tuần đến vài tháng).
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-palette"></i> Thay đổi màu sắc</h4>
+            <p>
+              Xuất hiện nhiều màu mới hoặc màu sắc thay đổi đáng kể so với trước
+              đây.
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-border-none"></i> Hình dạng bất thường</h4>
+            <p>
+              Đường viền trở nên không đều, răng cưa, hoặc hình dạng méo mó rõ
+              rệt.
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-itch"></i> Triệu chứng khó chịu</h4>
+            <p>Ngứa, đau, rát, chảy máu, hoặc đóng vảy trên bề mặt nốt ruồi.</p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-plus"></i> Nốt ruồi mới sau tuổi 30</h4>
+            <p>
+              Xuất hiện nốt ruồi mới sau tuổi 30, đặc biệt nếu nó khác biệt với
+              các nốt ruồi khác.
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-dna"></i> Tiền sử gia đình</h4>
+            <p>
+              Có người thân trong gia đình (cha mẹ, anh chị em) từng bị ung thư
+              hắc tố.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card quick-guide">
+        <h2>Hướng dẫn nhanh phân biệt</h2>
+        <p>Tóm tắt các đặc điểm quan trọng giúp bạn đánh giá nhanh:</p>
+
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Đặc điểm</th>
+              <th>Lành tính</th>
+              <th>Ác tính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hình dạng</strong></td>
+              <td class="safe-mark">Đối xứng, tròn/oval</td>
+              <td class="danger-mark">Không đối xứng, méo mó</td>
+            </tr>
+            <tr>
+              <td><strong>Đường viền</strong></td>
+              <td class="safe-mark">Rõ ràng, đều đặn</td>
+              <td class="danger-mark">Không đều, răng cưa</td>
+            </tr>
+            <tr>
+              <td><strong>Màu sắc</strong></td>
+              <td class="safe-mark">Đồng nhất (1 màu)</td>
+              <td class="danger-mark">Nhiều màu, loang lổ</td>
+            </tr>
+            <tr>
+              <td><strong>Kích thước</strong></td>
+              <td class="safe-mark">&lt; 6mm, ổn định</td>
+              <td class="danger-mark">&gt; 6mm, phát triển nhanh</td>
+            </tr>
+            <tr>
+              <td><strong>Triệu chứng</strong></td>
+              <td class="safe-mark">Không đau, không ngứa</td>
+              <td class="danger-mark">Ngứa, đau, chảy máu</td>
+            </tr>
+            <tr>
+              <td><strong>Thay đổi</strong></td>
+              <td class="safe-mark">Rất chậm hoặc không</td>
+              <td class="danger-mark">Nhanh, rõ rệt</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="highlight warning-highlight">
+          <p>
+            <strong>Lưu ý quan trọng:</strong> Bài viết này cung cấp thông tin
+            tham khảo, không thay thế chẩn đoán của bác sĩ. Khi nghi ngờ, hãy
+            đến gặp bác sĩ da liễu để được thăm khám chuyên sâu.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Bảo vệ sức khỏe làn da của bạn</h2>
+        <p>
+          Việc tự kiểm tra và nhận biết sớm các dấu hiệu bất thường có thể cứu
+          sống bạn. Hãy thực hiện kiểm tra da định kỳ và không ngần ngại tìm
+          kiếm sự giúp đỡ chuyên môn khi cần thiết.
+        </p>
+        <p>
+          Nhớ rằng: Phòng bệnh hơn chữa bệnh, và phát hiện sớm là chìa khóa
+          thành công trong điều trị ung thư da.
+        </p>
+
+        <a href="/" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Quay về trang chủ
+        </a>
+      </section>
+
+      <footer class="glass-card">
+        <p>
+          Bài viết được tổng hợp từ các nguồn tin cậy về da liễu và ung thư da.
+        </p>
+        <p>Nguồn tham khảo: <a href="#" class="source-link">#</a></p>
+        <p style="margin-top: 15px">
+          &copy; 2025 - Kiến thức Y khoa | Phân biệt nốt ruồi
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng cho các card
+      document.addEventListener("DOMContentLoaded", function () {
+        const comparisonCards = document.querySelectorAll(".comparison-card");
+        const abcdeCards = document.querySelectorAll(".abcde-card");
+
+        comparisonCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        abcdeCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.boxShadow = "0 20px 40px rgba(0, 0, 0, 0.4)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.boxShadow = "0 15px 30px rgba(0, 0, 0, 0.3)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

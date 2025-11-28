@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Theo dõi sau điều trị & Tái khám định kỳ | Hành trình chăm sóc sức khỏe
+      lâu dài
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #0984e3;
+        --secondary: #74b9ff;
+        --accent: #00cec9;
+        --highlight: #fdcb6e;
+        --success: #00b894;
+        --warning: #e17055;
+        --dark: #0f0c29;
+        --darker: #0a081c;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--darker), var(--dark));
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #0984e3,
+          #74b9ff,
+          #00cec9,
+          #fdcb6e,
+          #0984e3
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 15s ease infinite;
+        filter: blur(10px);
+        opacity: 0.6;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(9, 132, 227, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .tagline {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(9, 132, 227, 0.2);
+        border-radius: 50px;
+        font-size: 1rem;
+        color: #74b9ff;
+        border: 1px solid rgba(9, 132, 227, 0.3);
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--success));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover .image-placeholder {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin: 25px 0 15px;
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 3px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 20px 0 10px;
+        color: var(--accent);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .highlight {
+        background: rgba(9, 132, 227, 0.1);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .success-highlight {
+        background: rgba(0, 184, 148, 0.1);
+        border-left: 4px solid var(--success);
+      }
+
+      .warning-highlight {
+        background: rgba(225, 112, 85, 0.1);
+        border-left: 4px solid var(--warning);
+      }
+
+      .importance-section {
+        margin: 40px 0;
+      }
+
+      .importance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .importance-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .importance-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary), var(--accent));
+      }
+
+      .importance-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .importance-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 15px;
+      }
+
+      .importance-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .schedule-section {
+        margin: 40px 0;
+      }
+
+      .schedule-timeline {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .timeline-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 4px solid var(--highlight);
+        transition: transform 0.3s ease;
+      }
+
+      .timeline-card:hover {
+        transform: translateX(5px);
+      }
+
+      .timeline-period {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--highlight);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .monitoring-plan {
+        margin: 40px 0;
+      }
+
+      .plan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .plan-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .plan-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .plan-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .plan-frequency {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--success);
+        margin: 10px 0;
+      }
+
+      .self-monitoring {
+        margin: 40px 0;
+      }
+
+      .monitoring-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .step-icon {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 15px;
+      }
+
+      .step-number {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        line-height: 35px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .warning-signs {
+        margin: 40px 0;
+      }
+
+      .warning-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .warning-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid var(--warning);
+        transition: transform 0.3s ease;
+      }
+
+      .warning-card:hover {
+        transform: translateX(5px);
+      }
+
+      .warning-card h4 {
+        margin-bottom: 10px;
+        color: var(--warning);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .lifestyle-section {
+        margin: 40px 0;
+      }
+
+      .lifestyle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .lifestyle-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .lifestyle-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .lifestyle-icon {
+        font-size: 2.5rem;
+        color: var(--success);
+        margin-bottom: 15px;
+      }
+
+      .checklist-section {
+        margin: 40px 0;
+      }
+
+      .checklist-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .checklist-table th {
+        background: rgba(9, 132, 227, 0.3);
+        padding: 15px;
+        text-align: left;
+        color: var(--accent);
+      }
+
+      .checklist-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .checklist-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .checklist-table tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .checkmark {
+        color: var(--success);
+      }
+
+      .resources-section {
+        margin: 40px 0;
+      }
+
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .resource-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .resource-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .resource-icon {
+        font-size: 2.5rem;
+        color: var(--highlight);
+        margin-bottom: 15px;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .source-link:hover {
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .importance-grid,
+        .schedule-timeline,
+        .plan-grid,
+        .monitoring-steps,
+        .warning-grid,
+        .lifestyle-grid,
+        .resources-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .checklist-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Theo dõi sau điều trị & Tái khám định kỳ</h1>
+        <p class="subtitle">
+          Hành trình chăm sóc sức khỏe lâu dài - Đảm bảo kết quả điều trị bền
+          vững
+        </p>
+        <div class="tagline">
+          Phát hiện sớm - Can thiệp kịp thời - Sống khỏe mạnh
+        </div>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Giai đoạn quan trọng sau điều trị</h2>
+            <p>
+              Theo dõi sau điều trị ung thư da không chỉ là một phần của quy
+              trình y tế, mà là cam kết suốt đời đối với sức khỏe của bạn. Đây
+              là giai đoạn then chốt để đảm bảo kết quả điều trị được duy trì và
+              phát hiện sớm bất kỳ dấu hiệu tái phát nào.
+            </p>
+            <p>
+              Theo thống kê, việc tuân thủ lịch tái khám định kỳ có thể làm giảm
+              70% nguy cơ tử vong do tái phát ung thư da, đồng thời giúp quản lý
+              hiệu quả các tác dụng phụ muộn của điều trị.
+            </p>
+            <div class="highlight success-highlight">
+              <p>
+                <strong>Thông điệp quan trọng:</strong> Kết thúc điều trị không
+                phải là kết thúc hành trình. Đây là khởi đầu của giai đoạn theo
+                dõi tích cực để bảo vệ thành quả điều trị của bạn.
+              </p>
+            </div>
+          </div>
+          <div class="intro-image">
+            <div class="image-placeholder">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-calendar-check"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <div>
+                  Lịch theo dõi sau điều trị<br />Kế hoạch chăm sóc sức khỏe lâu
+                  dài
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card importance-section">
+        <h2>Tại sao theo dõi sau điều trị quan trọng?</h2>
+        <p>Theo dõi định kỳ mang lại nhiều lợi ích thiết thực cho bệnh nhân:</p>
+
+        <div class="importance-grid">
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3 class="importance-title">Phát hiện sớm tái phát</h3>
+            <p>
+              Ung thư da có thể tái phát tại chỗ hoặc di căn. Theo dõi định kỳ
+              giúp phát hiện sớm khi khối u còn nhỏ và dễ điều trị.
+            </p>
+          </div>
+
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <h3 class="importance-title">Quản lý tác dụng phụ</h3>
+            <p>
+              Theo dõi và xử lý kịp thời các tác dụng phụ muộn của điều trị như
+              thay đổi da, sẹo, hoặc vấn đề thẩm mỹ.
+            </p>
+          </div>
+
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+            <h3 class="importance-title">Phát hiện ung thư mới</h3>
+            <p>
+              Bệnh nhân đã từng bị ung thư da có nguy cơ cao phát triển ung thư
+              da mới. Tầm soát định kỳ giúp phát hiện sớm.
+            </p>
+          </div>
+
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="importance-title">Hỗ trợ tâm lý</h3>
+            <p>
+              Các buổi tái khám cung cấp sự hỗ trợ tâm lý, giải đáp lo lắng và
+              củng cố sự tự tin cho bệnh nhân.
+            </p>
+          </div>
+
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="importance-title">Đánh giá hiệu quả lâu dài</h3>
+            <p>
+              Theo dõi kết quả điều trị theo thời gian, đánh giá chất lượng cuộc
+              sống và điều chỉnh kế hoạch chăm sóc khi cần.
+            </p>
+          </div>
+
+          <div class="importance-card">
+            <div class="importance-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="importance-title">Giáo dục và phòng ngừa</h3>
+            <p>
+              Cập nhật kiến thức mới về phòng ngừa, phát hiện sớm và các phương
+              pháp điều trị tiên tiến.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card schedule-section">
+        <h2>Lịch trình tái khám định kỳ</h2>
+        <p>
+          Lịch trình theo dõi có thể thay đổi tùy theo loại ung thư, giai đoạn
+          và phương pháp điều trị:
+        </p>
+
+        <div class="schedule-timeline">
+          <div class="timeline-card">
+            <div class="timeline-period">
+              <i class="fas fa-calendar-week"></i>
+              0-2 năm đầu
+            </div>
+            <p>
+              <strong>Mỗi 3-6 tháng:</strong> Khám toàn diện, kiểm tra da toàn
+              thân, đánh giá vùng điều trị.
+            </p>
+            <p>
+              <strong>Xét nghiệm:</strong> Chụp X-quang ngực, siêu âm vùng cổ,
+              bụng khi cần.
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-period">
+              <i class="fas fa-calendar-alt"></i>
+              3-5 năm tiếp theo
+            </div>
+            <p>
+              <strong>Mỗi 6-12 tháng:</strong> Khám định kỳ, tập trung vào các
+              dấu hiệu tái phát muộn.
+            </p>
+            <p>
+              <strong>Theo dõi:</strong> Đánh giá chức năng các cơ quan, quản lý
+              tác dụng phụ muộn.
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-period">
+              <i class="fas fa-calendar-day"></i>
+              Sau 5 năm
+            </div>
+            <p>
+              <strong>Hàng năm:</strong> Khám tổng quát, tầm soát ung thư da và
+              các loại ung thư khác.
+            </p>
+            <p>
+              <strong>Duy trì:</strong> Tự kiểm tra da hàng tháng và khám ngay
+              khi có dấu hiệu bất thường.
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-period">
+              <i class="fas fa-exclamation-circle"></i>
+              Trường hợp đặc biệt
+            </div>
+            <p>
+              <strong>Ung thư hắc tố:</strong> Theo dõi chặt chẽ hơn, đặc biệt
+              trong 3 năm đầu.
+            </p>
+            <p>
+              <strong>Di căn:</strong> Lịch trình cá nhân hóa theo tình trạng và
+              đáp ứng điều trị.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card monitoring-plan">
+        <h2>Kế hoạch theo dõi toàn diện</h2>
+        <p>Một kế hoạch theo dõi hiệu quả bao gồm nhiều thành phần:</p>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-icon">
+              <i class="fas fa-stethoscope"></i>
+            </div>
+            <h4>Khám lâm sàng</h4>
+            <div class="plan-frequency">3-6 tháng</div>
+            <p>
+              Kiểm tra toàn bộ bề mặt da, hạch bạch huyết, và các cơ quan liên
+              quan.
+            </p>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <h4>Chụp ảnh theo dõi</h4>
+            <div class="plan-frequency">6-12 tháng</div>
+            <p>
+              Ghi lại hình ảnh các tổn thương da để so sánh và phát hiện thay
+              đổi.
+            </p>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-icon">
+              <i class="fas fa-vial"></i>
+            </div>
+            <h4>Xét nghiệm máu</h4>
+            <div class="plan-frequency">Theo chỉ định</div>
+            <p>
+              Công thức máu, chức năng gan, thận, và các dấu ấn ung thư khi cần.
+            </p>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-icon">
+              <i class="fas fa-lungs"></i>
+            </div>
+            <h4>Chẩn đoán hình ảnh</h4>
+            <div class="plan-frequency">6-12 tháng</div>
+            <p>
+              CT scan, MRI, PET-CT cho các trường hợp nguy cơ cao hoặc có triệu
+              chứng.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card self-monitoring">
+        <h2>Tự theo dõi tại nhà</h2>
+        <p>
+          Bệnh nhân đóng vai trò quan trọng trong việc tự theo dõi giữa các lần
+          tái khám:
+        </p>
+
+        <div class="monitoring-steps">
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div class="step-number">1</div>
+            <h4>Kiểm tra da toàn thân</h4>
+            <p>
+              Thực hiện hàng tháng, sử dụng gương để quan sát toàn bộ bề mặt da.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <div class="step-number">2</div>
+            <h4>Theo dõi vết sẹo</h4>
+            <p>
+              Quan sát vùng da đã điều trị, ghi nhận bất kỳ thay đổi nào về màu
+              sắc, kích thước.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <div class="step-number">3</div>
+            <h4>Bản đồ nốt ruồi</h4>
+            <p>
+              Ghi chép vị trí và đặc điểm của các nốt ruồi để dễ dàng phát hiện
+              thay đổi.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-camera-retro"></i>
+            </div>
+            <div class="step-number">4</div>
+            <h4>Chụp ảnh so sánh</h4>
+            <p>Chụp ảnh các tổn thương đáng ngờ và so sánh định kỳ.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="step-number">5</div>
+            <h4>Nhật ký sức khỏe</h4>
+            <p>
+              Ghi chép các triệu chứng, thay đổi về sức khỏe để thông báo cho
+              bác sĩ.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="step-number">6</div>
+            <h4>Ứng dụng hỗ trợ</h4>
+            <p>
+              Sử dụng ứng dụng di động để nhắc lịch tái khám và ghi chép theo
+              dõi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card warning-signs">
+        <h2>Dấu hiệu cần tái khám ngay</h2>
+        <p>Không đợi đến lịch hẹn nếu xuất hiện các dấu hiệu cảnh báo sau:</p>
+
+        <div class="warning-grid">
+          <div class="warning-card">
+            <h4><i class="fas fa-plus-square"></i> Tổn thương mới</h4>
+            <p>
+              Xuất hiện nốt ruồi mới, đặc biệt nếu phát triển nhanh hoặc có hình
+              dạng bất thường.
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-arrows-alt-h"></i> Thay đổi tại vết sẹo</h4>
+            <p>
+              Sưng, đỏ, đau, ngứa, hoặc chảy máu tại vùng da đã được điều trị
+              trước đó.
+            </p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-weight"></i> Hạch bạch huyết</h4>
+            <p>Xuất hiện hạch sưng, cứng, không đau ở cổ, nách, hoặc bẹn.</p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-tired"></i> Triệu chứng toàn thân</h4>
+            <p>Mệt mỏi kéo dài, sụt cân không rõ nguyên nhân, sốt về chiều.</p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-lungs"></i> Triệu chứng hô hấp</h4>
+            <p>Ho kéo dài, khó thở, đau ngực - có thể gợi ý di căn phổi.</p>
+          </div>
+
+          <div class="warning-card">
+            <h4><i class="fas fa-brain"></i> Triệu chứng thần kinh</h4>
+            <p>Đau đầu, co giật, yếu liệt chi - có thể gợi ý di căn não.</p>
+          </div>
+        </div>
+
+        <div class="highlight warning-highlight">
+          <p>
+            <strong>Nguyên tắc vàng:</strong> Khi nghi ngờ, hãy tái khám ngay.
+            Đừng chờ đợi - phát hiện sớm có thể cứu sống bạn.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card lifestyle-section">
+        <h2>Lối sống lành mạnh sau điều trị</h2>
+        <p>
+          Duy trì lối sống lành mạnh giúp giảm nguy cơ tái phát và cải thiện
+          chất lượng cuộc sống:
+        </p>
+
+        <div class="lifestyle-grid">
+          <div class="lifestyle-card">
+            <div class="lifestyle-icon">
+              <i class="fas fa-sun"></i>
+            </div>
+            <h4>Bảo vệ da khỏi nắng</h4>
+            <p>
+              Sử dụng kem chống nắng SPF 30+ hàng ngày, mặc quần áo chống nắng,
+              tránh nắng giờ cao điểm.
+            </p>
+          </div>
+
+          <div class="lifestyle-card">
+            <div class="lifestyle-icon">
+              <i class="fas fa-apple-alt"></i>
+            </div>
+            <h4>Dinh dưỡng cân bằng</h4>
+            <p>
+              Ăn nhiều rau xanh, trái cây, ngũ cốc nguyên hạt, hạn chế thực phẩm
+              chế biến sẵn.
+            </p>
+          </div>
+
+          <div class="lifestyle-card">
+            <div class="lifestyle-icon">
+              <i class="fas fa-running"></i>
+            </div>
+            <h4>Vận động thường xuyên</h4>
+            <p>
+              30 phút vận động vừa phải mỗi ngày giúp tăng cường hệ miễn dịch và
+              cải thiện tâm trạng.
+            </p>
+          </div>
+
+          <div class="lifestyle-card">
+            <div class="lifestyle-icon">
+              <i class="fas fa-ban"></i>
+            </div>
+            <h4>Tránh chất độc hại</h4>
+            <p>
+              Không hút thuốc, hạn chế rượu bia, tránh tiếp xúc với hóa chất độc
+              hại.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card checklist-section">
+        <h2>Checklist chuẩn bị tái khám</h2>
+        <p>Chuẩn bị kỹ lưỡng giúp buổi tái khám đạt hiệu quả tối đa:</p>
+
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th>Chi tiết</th>
+              <th>Hoàn thành</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hồ sơ y tế</strong></td>
+              <td>
+                Mang theo toàn bộ hồ sơ bệnh án, kết quả xét nghiệm, đơn thuốc
+                cũ
+              </td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+            <tr>
+              <td><strong>Danh sách thuốc</strong></td>
+              <td>
+                Liệt kê tất cả thuốc đang dùng, bao gồm cả thực phẩm chức năng
+              </td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+            <tr>
+              <td><strong>Câu hỏi cần hỏi</strong></td>
+              <td>
+                Chuẩn bị trước danh sách câu hỏi về triệu chứng, lo lắng, thắc
+                mắc
+              </td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+            <tr>
+              <td><strong>Nhật ký theo dõi</strong></td>
+              <td>
+                Ghi chép các triệu chứng, thay đổi về sức khỏe từ lần khám trước
+              </td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+            <tr>
+              <td><strong>Hình ảnh tổn thương</strong></td>
+              <td>Chụp ảnh các tổn thương da đáng ngờ để so sánh với bác sĩ</td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+            <tr>
+              <td><strong>Người hỗ trợ</strong></td>
+              <td>
+                Nhờ người thân đi cùng để ghi chép và hỗ trợ trao đổi với bác sĩ
+              </td>
+              <td><i class="fas fa-check-circle checkmark"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="glass-card resources-section">
+        <h2>Tài nguyên hỗ trợ</h2>
+        <p>
+          Các nguồn lực hỗ trợ bệnh nhân trong hành trình theo dõi sau điều trị:
+        </p>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h4>Nhóm hỗ trợ</h4>
+            <p>
+              Tham gia các nhóm bệnh nhân để chia sẻ kinh nghiệm và nhận sự đồng
+              cảm.
+            </p>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">
+              <i class="fas fa-book-medical"></i>
+            </div>
+            <h4>Tài liệu giáo dục</h4>
+            <p>
+              Truy cập các trang web uy tín về ung thư da để cập nhật kiến thức
+              mới.
+            </p>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h4>Ứng dụng theo dõi</h4>
+            <p>
+              Sử dụng ứng dụng di động để nhắc lịch tái khám và ghi chép theo
+              dõi.
+            </p>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h4>Hỗ trợ tâm lý</h4>
+            <p>
+              Tìm kiếm sự hỗ trợ từ chuyên gia tâm lý khi cần vượt qua lo âu,
+              trầm cảm.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Hành trình chăm sóc sức khỏe suốt đời</h2>
+        <p>
+          Theo dõi sau điều trị và tái khám định kỳ là cam kết quan trọng đối
+          với sức khỏe lâu dài của bạn. Đây không phải là sự theo dõi thụ động,
+          mà là sự tham gia tích cực vào việc bảo vệ thành quả điều trị và tận
+          hưởng cuộc sống chất lượng.
+        </p>
+        <p>
+          Hãy nhớ: Bạn không đơn độc trong hành trình này. Đội ngũ y tế luôn sẵn
+          sàng đồng hành cùng bạn.
+        </p>
+
+        <a href="/" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Quay về trang chủ
+        </a>
+      </section>
+
+      <footer class="glass-card">
+        <p>
+          Bài viết được tổng hợp từ các hướng dẫn lâm sàng và kinh nghiệm thực
+          tế trong theo dõi bệnh nhân ung thư da.
+        </p>
+        <p>Nguồn tham khảo: <a href="#" class="source-link">#</a></p>
+        <p style="margin-top: 15px">
+          &copy; 2025 - Kiến thức Y khoa | Theo dõi sau điều trị
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng cho các card
+      document.addEventListener("DOMContentLoaded", function () {
+        const importanceCards = document.querySelectorAll(".importance-card");
+        const planCards = document.querySelectorAll(".plan-card");
+
+        importanceCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        planCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.boxShadow = "0 20px 40px rgba(0, 0, 0, 0.4)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.boxShadow = "0 15px 30px rgba(0, 0, 0, 0.3)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

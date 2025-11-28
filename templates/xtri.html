@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xạ trị trong Ung thư Da - Liệu pháp chính xác, bảo tồn tối đa</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #00cec9;
+        --secondary: #81ecec;
+        --accent: #fd79a8;
+        --highlight: #fdcb6e;
+        --dark: #0f0c29;
+        --darker: #0a081c;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--darker), var(--dark));
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #00cec9,
+          #81ecec,
+          #fd79a8,
+          #fdcb6e,
+          #00cec9
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 15s ease infinite;
+        filter: blur(10px);
+        opacity: 0.6;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, var(--primary), var(--highlight));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 206, 201, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .tagline {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(0, 206, 201, 0.2);
+        border-radius: 50px;
+        font-size: 1rem;
+        color: #81ecec;
+        border: 1px solid rgba(0, 206, 201, 0.3);
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover .image-placeholder {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin: 25px 0 15px;
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 3px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 20px 0 10px;
+        color: var(--accent);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .highlight {
+        background: rgba(0, 206, 201, 0.1);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--highlight);
+        margin-bottom: 10px;
+      }
+
+      .stat-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .techniques {
+        margin: 40px 0;
+      }
+
+      .technique-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .technique-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .technique-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary), var(--accent));
+      }
+
+      .technique-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .technique-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 15px;
+      }
+
+      .technique-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .indications {
+        margin: 40px 0;
+      }
+
+      .indication-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .indication-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid var(--highlight);
+        transition: transform 0.3s ease;
+      }
+
+      .indication-card:hover {
+        transform: translateX(5px);
+      }
+
+      .indication-card h4 {
+        margin-bottom: 10px;
+        color: var(--highlight);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .process {
+        margin: 40px 0;
+      }
+
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .step-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .step-number {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        line-height: 35px;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .comparison {
+        margin: 40px 0;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .comparison-table th {
+        background: rgba(0, 206, 201, 0.3);
+        padding: 15px;
+        text-align: left;
+        color: var(--accent);
+      }
+
+      .comparison-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .comparison-table tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .checkmark {
+        color: var(--primary);
+      }
+
+      .crossmark {
+        color: #ff6b6b;
+      }
+
+      .side-effects {
+        margin: 40px 0;
+      }
+
+      .effects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .effect-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .effect-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .effect-icon {
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 15px;
+      }
+
+      .effect-severity {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      .mild {
+        background: rgba(0, 206, 201, 0.2);
+        color: var(--primary);
+      }
+      .moderate {
+        background: rgba(253, 121, 168, 0.2);
+        color: var(--accent);
+      }
+      .severe {
+        background: rgba(255, 107, 107, 0.2);
+        color: #ff6b6b;
+      }
+
+      .success-rates {
+        margin: 40px 0;
+      }
+
+      .rates-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .rate-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .rate-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .rate-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--highlight);
+        margin-bottom: 10px;
+      }
+
+      .rate-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .source-link:hover {
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .stats-container,
+        .technique-grid,
+        .indication-grid,
+        .process-steps,
+        .effects-grid,
+        .rates-container {
+          grid-template-columns: 1fr;
+        }
+
+        .comparison-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Xạ trị trong Ung thư Da</h1>
+        <p class="subtitle">
+          Liệu pháp chính xác, bảo tồn tối đa - Giải pháp hiệu quả cho các
+          trường hợp không thể phẫu thuật
+        </p>
+        <div class="tagline">
+          Công nghệ bức xạ tiên tiến - Điều trị nhắm trúng đích
+        </div>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Xạ trị - Vũ khí quan trọng trong điều trị ung thư da</h2>
+            <p>
+              Xạ trị là phương pháp sử dụng các tia bức xạ năng lượng cao để
+              tiêu diệt tế bào ung thư, ngăn chặn sự phát triển và phân chia của
+              chúng. Đây là lựa chọn điều trị quan trọng cho nhiều loại ung thư
+              da, đặc biệt trong các trường hợp không thể phẫu thuật.
+            </p>
+            <p>
+              Với sự phát triển của công nghệ, xạ trị ngày nay đã trở nên chính
+              xác hơn bao giờ hết, giúp bảo tồn tối đa mô lành xung quanh và
+              giảm thiểu tác dụng phụ.
+            </p>
+            <div class="highlight">
+              <p>
+                <strong>Ưu điểm nổi bật:</strong> Không xâm lấn, bảo tồn thẩm
+                mỹ, hiệu quả với các vị trí khó phẫu thuật, ít đau đớn cho bệnh
+                nhân.
+              </p>
+            </div>
+          </div>
+          <div class="intro-image">
+            <div class="image-placeholder">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-radiation-alt"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <div>Hình ảnh minh họa: Máy xạ trị hiện đại</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2>Thống kê hiệu quả</h2>
+        <p>Xạ trị mang lại kết quả ấn tượng trong điều trị ung thư da:</p>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-number">90-95%</div>
+            <div class="stat-desc">
+              Tỷ lệ kiểm soát tại chỗ với ung thư tế bào đáy
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">85-90%</div>
+            <div class="stat-desc">Tỷ lệ thành công với ung thư tế bào vảy</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">70-80%</div>
+            <div class="stat-desc">
+              Kiểm soát tốt với ung thư hắc tố giai đoạn sớm
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">>95%</div>
+            <div class="stat-desc">Bệnh nhân hài lòng với kết quả thẩm mỹ</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card techniques">
+        <h2>Kỹ thuật xạ trị tiên tiến</h2>
+        <p>
+          Các phương pháp xạ trị hiện đại được áp dụng trong điều trị ung thư
+          da:
+        </p>
+
+        <div class="technique-grid">
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-crosshairs"></i>
+            </div>
+            <h3 class="technique-title">Xạ trị chiếu ngoài</h3>
+            <p>
+              Sử dụng chùm tia bức xạ từ bên ngoài cơ thể chiếu trực tiếp vào
+              khối u. Phù hợp cho các tổn thương lớn hoặc ở vị trí sâu.
+            </p>
+          </div>
+
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3 class="technique-title">Xạ trị áp sát (Brachytherapy)</h3>
+            <p>
+              Đặt nguồn phóng xạ trực tiếp vào hoặc gần khối u. Cho liều xạ cao
+              tại chỗ với ảnh hưởng tối thiểu đến mô lành.
+            </p>
+          </div>
+
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3 class="technique-title">Xạ trị điện tử (Electron Therapy)</h3>
+            <p>
+              Sử dụng chùm điện tử năng lượng cao, đặc biệt hiệu quả với các tổn
+              thương nông như ung thư da.
+            </p>
+          </div>
+
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-atom"></i>
+            </div>
+            <h3 class="technique-title">Xạ trị proton</h3>
+            <p>
+              Công nghệ tiên tiến nhất, cho phép kiểm soát chính xác độ sâu của
+              bức xạ, bảo vệ tối đa mô lành.
+            </p>
+          </div>
+
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-microscope"></i>
+            </div>
+            <h3 class="technique-title">Xạ phẫu (Stereotactic Radiosurgery)</h3>
+            <p>
+              Chiếu nhiều chùm tia từ các góc độ khác nhau, tập trung liều cao
+              vào khối u với độ chính xác cực cao.
+            </p>
+          </div>
+
+          <div class="technique-card">
+            <div class="technique-icon">
+              <i class="fas fa-syringe"></i>
+            </div>
+            <h3 class="technique-title">Xạ trị toàn thân</h3>
+            <p>
+              Sử dụng thuốc phóng xạ đường uống hoặc tiêm truyền cho các trường
+              hợp ung thư da di căn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card indications">
+        <h2>Chỉ định xạ trị trong ung thư da</h2>
+        <p>Xạ trị được chỉ định trong nhiều tình huống lâm sàng khác nhau:</p>
+
+        <div class="indication-grid">
+          <div class="indication-card">
+            <h4><i class="fas fa-user-injured"></i> Bệnh nhân cao tuổi</h4>
+            <p>
+              Người già không đủ sức khỏe để trải qua phẫu thuật, hoặc có bệnh
+              lý nền nặng.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-map-marker-alt"></i> Vị trí khó phẫu thuật</h4>
+            <p>
+              Ung thư ở mí mắt, mũi, môi, tai - nơi phẫu thuật có thể ảnh hưởng
+              thẩm mỹ và chức năng.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-redo"></i> Ung thư tái phát</h4>
+            <p>
+              Điều trị các trường hợp ung thư tái phát sau phẫu thuật hoặc các
+              phương pháp khác.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-expand-alt"></i> Tổn thương lớn</h4>
+            <p>
+              Các khối u có kích thước lớn, xâm lấn rộng, không thể cắt bỏ hoàn
+              toàn bằng phẫu thuật.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-procedures"></i> Điều trị bổ trợ</h4>
+            <p>
+              Sau phẫu thuật để tiêu diệt tế bào ung thư còn sót lại, giảm nguy
+              cơ tái phát.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-pallet"></i> Điều trị giảm nhẹ</h4>
+            <p>
+              Giảm đau, chảy máu, hoặc các triệu chứng khó chịu trong ung thư
+              giai đoạn muộn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card process">
+        <h2>Quy trình xạ trị điển hình</h2>
+        <p>Một liệu trình xạ trị thường trải qua các bước sau:</p>
+
+        <div class="process-steps">
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-diagnoses"></i>
+            </div>
+            <div class="step-number">1</div>
+            <h4>Chẩn đoán và lập kế hoạch</h4>
+            <p>
+              Đánh giá tổn thương, xác định loại ung thư, giai đoạn và lập phác
+              đồ điều trị cá nhân hóa.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <div class="step-number">2</div>
+            <h4>Định vị và mô phỏng</h4>
+            <p>
+              Chụp CT/MRI để xác định chính xác vị trí, kích thước khối u và các
+              cơ quan lân cận.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-drafting-compass"></i>
+            </div>
+            <div class="step-number">3</div>
+            <h4>Lập kế hoạch xạ trị</h4>
+            <p>
+              Bác sĩ vật lý xạ trị tính toán liều lượng, góc chiếu, thời gian
+              cho từng buổi điều trị.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-crosshairs"></i>
+            </div>
+            <div class="step-number">4</div>
+            <h4>Đánh dấu vị trí</h4>
+            <p>
+              Đánh dấu nhỏ trên da để đảm bảo vị trí chiếu xạ chính xác trong
+              suốt liệu trình.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-radiation"></i>
+            </div>
+            <div class="step-number">5</div>
+            <h4>Thực hiện xạ trị</h4>
+            <p>
+              Thực hiện các buổi xạ trị theo lịch trình, mỗi buổi thường kéo dài
+              15-30 phút.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <div class="step-number">6</div>
+            <h4>Theo dõi và đánh giá</h4>
+            <p>
+              Theo dõi tác dụng phụ, đánh giá đáp ứng điều trị và điều chỉnh
+              phác đồ nếu cần.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card comparison">
+        <h2>So sánh xạ trị với các phương pháp khác</h2>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Xạ trị</th>
+              <th>Phẫu thuật</th>
+              <th>Liệu pháp tại chỗ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mức độ xâm lấn</td>
+              <td><i class="fas fa-check checkmark"></i> Không xâm lấn</td>
+              <td><i class="fas fa-times crossmark"></i> Xâm lấn</td>
+              <td><i class="fas fa-check checkmark"></i> Không xâm lấn</td>
+            </tr>
+            <tr>
+              <td>Thời gian điều trị</td>
+              <td><i class="fas fa-times crossmark"></i> Vài tuần</td>
+              <td><i class="fas fa-check checkmark"></i> 1 lần</td>
+              <td>
+                <i class="fas fa-times crossmark"></i> Vài tuần đến vài tháng
+              </td>
+            </tr>
+            <tr>
+              <td>Kết quả thẩm mỹ</td>
+              <td><i class="fas fa-check checkmark"></i> Tốt đến rất tốt</td>
+              <td><i class="fas fa-times crossmark"></i> Có thể để lại sẹo</td>
+              <td><i class="fas fa-check checkmark"></i> Rất tốt</td>
+            </tr>
+            <tr>
+              <td>Tỷ lệ thành công</td>
+              <td><i class="fas fa-check checkmark"></i> 85-95%</td>
+              <td><i class="fas fa-check checkmark"></i> 90-99%</td>
+              <td><i class="fas fa-check checkmark"></i> 80-90%</td>
+            </tr>
+            <tr>
+              <td>Chi phí</td>
+              <td><i class="fas fa-times crossmark"></i> Trung bình đến cao</td>
+              <td>
+                <i class="fas fa-check checkmark"></i> Thấp đến trung bình
+              </td>
+              <td><i class="fas fa-check checkmark"></i> Thấp</td>
+            </tr>
+            <tr>
+              <td>Phù hợp vị trí khó</td>
+              <td><i class="fas fa-check checkmark"></i> Rất tốt</td>
+              <td><i class="fas fa-times crossmark"></i> Hạn chế</td>
+              <td><i class="fas fa-check checkmark"></i> Tốt</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="glass-card side-effects">
+        <h2>Tác dụng phụ và cách quản lý</h2>
+        <p>Các tác dụng phụ thường gặp trong và sau xạ trị:</p>
+
+        <div class="effects-grid">
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-sun"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Viêm da do xạ</h4>
+            <p>
+              Đỏ, khô, bong tróc da vùng chiếu xạ. Chăm sóc da nhẹ nhàng, dưỡng
+              ẩm.
+            </p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-tired"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ đến trung bình</div>
+            <h4>Mệt mỏi</h4>
+            <p>
+              Cơ thể cần năng lượng để sửa chữa tổn thương. Nghỉ ngơi đầy đủ,
+              dinh dưỡng tốt.
+            </p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-hair"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Rụng tóc tại chỗ</h4>
+            <p>Tóc rụng ở vùng da được xạ trị. Thường mọc lại sau 3-6 tháng.</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ</div>
+            <h4>Thay đổi sắc tố da</h4>
+            <p>
+              Da sẫm màu hoặc nhạt màu hơn tại vùng điều trị. Thường cải thiện
+              theo thời gian.
+            </p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-expand"></i>
+            </div>
+            <div class="effect-severity severe">Muộn (hiếm)</div>
+            <h4>Thay đổi da vĩnh viễn</h4>
+            <p>
+              Da mỏng, giãn mạch, hoặc teo da. Theo dõi lâu dài với bác sĩ da
+              liễu.
+            </p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="effect-severity severe">Rất hiếm</div>
+            <h4>Ung thư thứ phát</h4>
+            <p>
+              Nguy cơ rất thấp phát triển ung thư mới do bức xạ, thường sau
+              nhiều năm.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Quản lý tác dụng phụ:</strong> Hầu hết tác dụng phụ có thể
+            kiểm soát tốt bằng thuốc và chăm sóc hỗ trợ. Tuân thủ hướng dẫn của
+            bác sĩ và báo cáo ngay các triệu chứng bất thường.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card success-rates">
+        <h2>Hiệu quả và tiên lượng</h2>
+        <p>
+          Xạ trị mang lại kết quả điều trị rất khả quan cho bệnh nhân ung thư
+          da:
+        </p>
+
+        <div class="rates-container">
+          <div class="rate-card">
+            <div class="rate-number">95%</div>
+            <div class="rate-desc">
+              Tỷ lệ sống thêm 5 năm với ung thư tế bào đáy giai đoạn sớm
+            </div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number">90%</div>
+            <div class="rate-desc">
+              Kiểm soát tại chỗ với ung thư tế bào vảy khu trú
+            </div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number">85%</div>
+            <div class="rate-desc">
+              Bệnh nhân hài lòng với kết quả thẩm mỹ sau xạ trị
+            </div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number"><5%</div>
+            <div class="rate-desc">
+              Tỷ lệ biến chứng nghiêm trọng với kỹ thuật hiện đại
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Tiên lượng:</strong> Với công nghệ xạ trị ngày càng tiên
+            tiến, tỷ lệ thành công tiếp tục được cải thiện trong khi tác dụng
+            phụ giảm đáng kể. Xạ trị xứng đáng là lựa chọn hàng đầu trong nhiều
+            trường hợp ung thư da.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Lựa chọn điều trị tối ưu</h2>
+        <p>
+          Xạ trị đã chứng minh là phương pháp điều trị hiệu quả và an toàn cho
+          nhiều loại ung thư da. Với sự phát triển của công nghệ, xạ trị ngày
+          càng trở nên chính xác hơn, mang lại kết quả điều trị tốt hơn và ít
+          tác dụng phụ hơn.
+        </p>
+        <p>
+          Hãy thảo luận với bác sĩ chuyên khoa để xác định xem xạ trị có phải là
+          lựa chọn phù hợp cho tình trạng của bạn.
+        </p>
+
+        <a href="#" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Quay về trang chủ
+        </a>
+      </section>
+
+      <footer class="glass-card">
+        <p>
+          Bài viết được tổng hợp từ các nguồn tin cậy về xạ trị và ung thư da.
+        </p>
+        <p>Nguồn tham khảo: <a href="#" class="source-link">#</a></p>
+        <p style="margin-top: 15px">
+          &copy; 2025 - Kiến thức Y khoa | Xạ trị Ung thư Da
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng cho các card
+      document.addEventListener("DOMContentLoaded", function () {
+        const techniqueCards = document.querySelectorAll(".technique-card");
+        const rateCards = document.querySelectorAll(".rate-card");
+
+        techniqueCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        rateCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-8px)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

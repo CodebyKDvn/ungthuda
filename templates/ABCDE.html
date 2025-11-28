@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quy tắc ABCDE - Phát hiện sớm ung thư da</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #ff0000,
+          #ff9900,
+          #ffff00,
+          #33cc33,
+          #3399ff,
+          #cc33ff,
+          #ff0066
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 8s ease infinite;
+        filter: blur(8px);
+        opacity: 0.7;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, #ff9966, #ff5e62);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(255, 94, 98, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .intro-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover img {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin: 25px 0 15px;
+        color: #ff9966;
+      }
+
+      p {
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .rule-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .rule-card {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .rule-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .rule-letter {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 60px;
+      }
+
+      .A {
+        background: linear-gradient(135deg, #ff5e62, #ff9966);
+      }
+      .B {
+        background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      }
+      .C {
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+      }
+      .D {
+        background: linear-gradient(135deg, #5b86e5, #36d1dc);
+      }
+      .E {
+        background: linear-gradient(135deg, #cc2b5e, #753a88);
+      }
+
+      .rule-title {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .rule-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .prevention-tips {
+        margin: 40px 0;
+      }
+
+      .tips-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .tip-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid #ff9966;
+      }
+
+      .tip-item h4 {
+        margin-bottom: 10px;
+        color: #ff9966;
+      }
+
+      .back-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: #ff9966;
+        text-decoration: none;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .rule-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Quy Tắc ABCDE Trong Phát Hiện Ung Thư Da</h1>
+        <p class="subtitle">
+          Hướng dẫn đơn giản để nhận biết các dấu hiệu cảnh báo sớm của ung thư
+          da
+        </p>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Ung thư da - Mối nguy hiểm tiềm ẩn</h2>
+            <p>
+              Ung thư da là một trong những loại ung thư phổ biến nhất trên thế
+              giới. May mắn thay, khi được phát hiện sớm, tỷ lệ chữa khỏi là rất
+              cao. Quy tắc ABCDE là một công cụ đơn giản nhưng hiệu quả giúp bạn
+              tự kiểm tra và nhận biết các dấu hiệu cảnh báo sớm của ung thư da,
+              đặc biệt là ung thư tế bào hắc tố (melanoma) - dạng nguy hiểm nhất
+              của ung thư da.
+            </p>
+            <p>
+              Hãy cùng tìm hiểu về quy tắc này để bảo vệ sức khỏe làn da của bạn
+              và người thân.
+            </p>
+          </div>
+          <div class="intro-image">
+            <!-- Hình ảnh minh họa chuyên nghiệp -->
+            <div
+              style="
+                width: 100%;
+                height: 300px;
+                background: linear-gradient(135deg, #5b86e5, #36d1dc);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.2rem;
+              "
+            >
+              [Hình ảnh: So sánh nốt ruồi bình thường và bất thường]
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2>Quy tắc ABCDE - 5 dấu hiệu cảnh báo</h2>
+        <p>
+          Dưới đây là 5 yếu tố quan trọng giúp bạn đánh giá một nốt ruồi hoặc
+          tổn thương da có nguy cơ ung thư:
+        </p>
+
+        <div class="rule-container">
+          <div class="rule-card">
+            <div class="rule-letter A">A</div>
+            <h3 class="rule-title">Asymmetry - Bất đối xứng</h3>
+            <p class="rule-desc">
+              Nốt ruồi lành tính thường đối xứng. Nếu vẽ một đường qua giữa, hai
+              nửa sẽ trông giống nhau. Nốt ruồi không đối xứng có thể là dấu
+              hiệu cảnh báo.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-letter B">B</div>
+            <h3 class="rule-title">Border - Đường viền</h3>
+            <p class="rule-desc">
+              Đường viền không đều, mờ, răng cưa hoặc không xác định rõ ràng.
+              Nốt ruồi lành tính thường có đường viền rõ ràng và đều đặn.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-letter C">C</div>
+            <h3 class="rule-title">Color - Màu sắc</h3>
+            <p class="rule-desc">
+              Sự xuất hiện của nhiều màu sắc khác nhau (nâu, đen, xanh, trắng,
+              đỏ) trong cùng một nốt ruồi. Nốt ruồi lành tính thường có một màu
+              đồng nhất.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-letter D">D</div>
+            <h3 class="rule-title">Diameter - Đường kính</h3>
+            <p class="rule-desc">
+              Nốt ruồi có đường kính lớn hơn 6mm (kích thước cục tẩy trên bút
+              chì). Tuy nhiên, một số khối u ác tính có thể nhỏ hơn.
+            </p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-letter E">E</div>
+            <h3 class="rule-title">Evolving - Phát triển</h3>
+            <p class="rule-desc">
+              Nốt ruồi thay đổi về kích thước, hình dạng, màu sắc, hoặc xuất
+              hiện các triệu chứng mới như ngứa, chảy máu, đóng vảy.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          <strong>Lưu ý:</strong> Quy tắc ABCDE là công cụ hữu ích nhưng không
+          thay thế cho chẩn đoán của bác sĩ. Nếu bạn nhận thấy bất kỳ dấu hiệu
+          nào ở trên, hãy đến gặp bác sĩ da liễu để được kiểm tra chuyên sâu.
+        </p>
+      </section>
+
+      <section class="glass-card prevention-tips">
+        <h2>Biện pháp phòng ngừa ung thư da</h2>
+        <p>
+          Phòng bệnh hơn chữa bệnh. Dưới đây là một số biện pháp giúp bảo vệ làn
+          da của bạn:
+        </p>
+
+        <div class="tips-list">
+          <div class="tip-item">
+            <h4>Tránh nắng giờ cao điểm</h4>
+            <p>
+              Hạn chế ra ngoài từ 10 giờ sáng đến 4 giờ chiều khi tia UV mạnh
+              nhất.
+            </p>
+          </div>
+
+          <div class="tip-item">
+            <h4>Sử dụng kem chống nắng</h4>
+            <p>
+              Dùng kem chống nắng phổ rộng với SPF 30+ và thoa lại sau mỗi 2
+              giờ.
+            </p>
+          </div>
+
+          <div class="tip-item">
+            <h4>Mặc quần áo bảo vệ</h4>
+            <p>
+              Đội mũ rộng vành, đeo kính râm và mặc quần áo dài tay khi ra nắng.
+            </p>
+          </div>
+
+          <div class="tip-item">
+            <h4>Tránh giường tắm nắng</h4>
+            <p>
+              Giường tắm nắng phát ra tia UV có hại và làm tăng nguy cơ ung thư
+              da.
+            </p>
+          </div>
+
+          <div class="tip-item">
+            <h4>Kiểm tra da định kỳ</h4>
+            <p>Tự kiểm tra da hàng tháng và khám da liễu định kỳ hàng năm.</p>
+          </div>
+
+          <div class="tip-item">
+            <h4>Bảo vệ trẻ em</h4>
+            <p>Da trẻ em nhạy cảm hơn, cần được bảo vệ kỹ lưỡng khỏi tia UV.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Hãy hành động ngay hôm nay!</h2>
+        <p>
+          Kiến thức là sức mạnh. Bằng cách hiểu và áp dụng quy tắc ABCDE, bạn có
+          thể chủ động bảo vệ sức khỏe làn da của mình và phát hiện sớm các dấu
+          hiệu bất thường.
+        </p>
+        <p>
+          Hãy chia sẻ thông tin này với người thân và bạn bè để cùng nhau nâng
+          cao nhận thức về phòng chống ung thư da.
+        </p>
+
+        <a href="/" class="back-button">Quay về trang chủ</a>
+      </section>
+
+      <footer class="glass-card">
+        <p>Bài viết được tổng hợp từ các nguồn tin cậy về sức khỏe da liễu.</p>
+        <p style="margin-top: 15px">&copy; 2025 - Kiến thức Sức khỏe Da liễu</p>
+      </footer>
+    </div>
+  </body>
+</html>

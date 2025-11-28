@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Kem Imiquimod & 5-Fluorouracil - Liệu pháp tại chỗ điều trị ung thư da
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #6c5ce7;
+        --secondary: #a29bfe;
+        --accent: #fd79a8;
+        --highlight: #00b894;
+        --dark: #0f0c29;
+        --darker: #0a081c;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--darker), var(--dark));
+        color: #f0f0f0;
+        min-height: 100vh;
+        padding: 20px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .rainbow-shadow {
+        position: relative;
+      }
+
+      .rainbow-shadow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #6c5ce7,
+          #a29bfe,
+          #fd79a8,
+          #00b894,
+          #6c5ce7
+        );
+        background-size: 400% 400%;
+        border-radius: 22px;
+        z-index: -1;
+        animation: rainbow 12s ease infinite;
+        filter: blur(10px);
+        opacity: 0.6;
+      }
+
+      @keyframes rainbow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 10px rgba(108, 92, 231, 0.3);
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #cccccc;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .tagline {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(108, 92, 231, 0.2);
+        border-radius: 50px;
+        font-size: 1rem;
+        color: #a29bfe;
+        border: 1px solid rgba(108, 92, 231, 0.3);
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .intro-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .intro-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: relative;
+      }
+
+      .image-placeholder {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .intro-image:hover .image-placeholder {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin: 25px 0 15px;
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 3px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin: 20px 0 10px;
+        color: var(--accent);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      .highlight {
+        background: rgba(108, 92, 231, 0.1);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 0 8px 8px 0;
+        margin: 20px 0;
+      }
+
+      .drugs-comparison {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 30px 0;
+      }
+
+      .drug-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .drug-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+      }
+
+      .imiquimod-card::before {
+        background: linear-gradient(
+          to bottom,
+          var(--primary),
+          var(--secondary)
+        );
+      }
+
+      .fluorouracil-card::before {
+        background: linear-gradient(to bottom, var(--accent), #e84393);
+      }
+
+      .drug-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .drug-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .imiquimod-icon {
+        color: var(--secondary);
+      }
+
+      .fluorouracil-icon {
+        color: var(--accent);
+      }
+
+      .drug-title {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .drug-subtitle {
+        color: var(--highlight);
+        font-size: 1rem;
+        margin-bottom: 15px;
+        font-style: italic;
+      }
+
+      .indications {
+        margin: 40px 0;
+      }
+
+      .indication-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .indication-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid var(--highlight);
+        transition: transform 0.3s ease;
+      }
+
+      .indication-card:hover {
+        transform: translateX(5px);
+      }
+
+      .indication-card h4 {
+        margin-bottom: 10px;
+        color: var(--highlight);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .application {
+        margin: 40px 0;
+      }
+
+      .application-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .step-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .step-number {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        line-height: 30px;
+        margin-bottom: 10px;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .comparison-table th {
+        background: rgba(108, 92, 231, 0.3);
+        padding: 15px;
+        text-align: left;
+        color: var(--accent);
+      }
+
+      .comparison-table td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .comparison-table tr:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .side-effects {
+        margin: 40px 0;
+      }
+
+      .effects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .effect-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .effect-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .effect-icon {
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+
+      .imiquimod-effect {
+        color: var(--secondary);
+      }
+      .fluorouracil-effect {
+        color: var(--accent);
+      }
+
+      .effect-severity {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      .mild {
+        background: rgba(0, 184, 148, 0.2);
+        color: var(--highlight);
+      }
+      .moderate {
+        background: rgba(253, 121, 168, 0.2);
+        color: var(--accent);
+      }
+      .severe {
+        background: rgba(255, 107, 107, 0.2);
+        color: #ff6b6b;
+      }
+
+      .success-rates {
+        margin: 40px 0;
+      }
+
+      .rates-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .rate-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .rate-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .rate-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--highlight);
+        margin-bottom: 10px;
+      }
+
+      .rate-desc {
+        color: #dddddd;
+        font-size: 1rem;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      .back-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaaaaa;
+        font-size: 0.9rem;
+      }
+
+      .source-link {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .source-link:hover {
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .intro {
+          flex-direction: column;
+        }
+
+        .drugs-comparison,
+        .indication-grid,
+        .application-steps,
+        .effects-grid,
+        .rates-container {
+          grid-template-columns: 1fr;
+        }
+
+        .comparison-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="glass-card rainbow-shadow">
+        <h1>Kem Imiquimod & 5-Fluorouracil</h1>
+        <p class="subtitle">
+          Liệu pháp tại chỗ tiên tiến trong điều trị ung thư da và tổn thương
+          tiền ung thư
+        </p>
+        <div class="tagline">Giải pháp không phẫu thuật hiệu quả cao</div>
+      </header>
+
+      <section class="glass-card">
+        <div class="intro">
+          <div class="intro-text">
+            <h2>Liệu pháp tại chỗ trong điều trị ung thư da</h2>
+            <p>
+              Imiquimod và 5-Fluorouracil (5-FU) là hai loại kem bôi tại chỗ
+              được sử dụng rộng rãi trong điều trị các tổn thương da tiền ung
+              thư và ung thư da giai đoạn sớm. Đây là giải pháp thay thế hiệu
+              quả cho phẫu thuật trong nhiều trường hợp.
+            </p>
+            <p>
+              Cả hai đều được FDA chấp thuận và có hiệu quả cao trong việc điều
+              trị các tổn thương da mà không để lại sẹo đáng kể.
+            </p>
+            <div class="highlight">
+              <p>
+                <strong>Ưu điểm chính:</strong> Điều trị tại nhà, ít xâm lấn,
+                bảo tồn thẩm mỹ, hiệu quả cao với các tổn thương nông và rộng.
+              </p>
+            </div>
+          </div>
+          <div class="intro-image">
+            <div class="image-placeholder">
+              <div style="text-align: center">
+                <i
+                  class="fas fa-prescription-bottle-alt"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <div>Hình ảnh minh họa: Kem điều trị tại chỗ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2>So sánh hai liệu pháp</h2>
+        <p>
+          Imiquimod và 5-Fluorouracil có cơ chế tác dụng khác nhau nhưng cùng
+          mục tiêu điều trị tổn thương da:
+        </p>
+
+        <div class="drugs-comparison">
+          <div class="drug-card imiquimod-card">
+            <div class="drug-icon imiquimod-icon">
+              <i class="fas fa-shield-virus"></i>
+            </div>
+            <h3 class="drug-title">Imiquimod</h3>
+            <div class="drug-subtitle">Chất điều biến miễn dịch</div>
+            <p>
+              <strong>Cơ chế:</strong> Kích thích hệ miễn dịch tại chỗ sản xuất
+              interferon và các cytokine, giúp cơ thể tự tiêu diệt tế bào bất
+              thường.
+            </p>
+            <p><strong>Dạng bào chế:</strong> Kem 5%</p>
+            <p>
+              <strong>Thời gian điều trị:</strong> 2-3 lần/tuần trong 8-16 tuần
+            </p>
+          </div>
+
+          <div class="drug-card fluorouracil-card">
+            <div class="drug-icon fluorouracil-icon">
+              <i class="fas fa-ban"></i>
+            </div>
+            <h3 class="drug-title">5-Fluorouracil</h3>
+            <div class="drug-subtitle">Chất kháng chuyển hóa</div>
+            <p>
+              <strong>Cơ chế:</strong> Ức chế tổng hợp DNA và RNA, tiêu diệt
+              trực tiếp tế bào phân chia nhanh (tế bào ung thư).
+            </p>
+            <p><strong>Dạng bào chế:</strong> Kem 5% hoặc 0.5%</p>
+            <p>
+              <strong>Thời gian điều trị:</strong> 1-2 lần/ngày trong 2-6 tuần
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card indications">
+        <h2>Chỉ định điều trị</h2>
+        <p>Cả hai loại kem đều được chỉ định cho các tổn thương da cụ thể:</p>
+
+        <div class="indication-grid">
+          <div class="indication-card">
+            <h4><i class="fas fa-sun"></i> Dày sừng quang hóa</h4>
+            <p>
+              Tổn thương tiền ung thư do ánh nắng mặt trời, cả Imiquimod và 5-FU
+              đều hiệu quả.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4>
+              <i class="fas fa-dot-circle"></i> Ung thư biểu mô tế bào đáy nông
+            </h4>
+            <p>
+              Đặc biệt hiệu quả với Imiquimod, tỷ lệ thành công lên đến 90%.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4>
+              <i class="fas fa-expand-alt"></i> Ung thư biểu mô tế bào đáy thể
+              nốt nhỏ
+            </h4>
+            <p>
+              Cả hai đều có hiệu quả, lựa chọn tùy thuộc vào vị trí và đặc điểm
+              tổn thương.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-map-marker-alt"></i> Bệnh Bowen</h4>
+            <p>
+              Ung thư biểu mô tế bào vảy tại chỗ, đáp ứng tốt với cả hai liệu
+              pháp.
+            </p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-venus"></i> Sùi mào gà sinh dục</h4>
+            <p>Imiquimod được FDA chấp thuận cho chỉ định này.</p>
+          </div>
+
+          <div class="indication-card">
+            <h4><i class="fas fa-user-md"></i> Dự phòng ung thư da</h4>
+            <p>
+              Sử dụng trên diện rộng để điều trị các vùng da tổn thương tiền ung
+              thư.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card application">
+        <h2>Hướng dẫn sử dụng</h2>
+        <p>Quy trình sử dụng đúng cách đảm bảo hiệu quả điều trị tối ưu:</p>
+
+        <div class="application-steps">
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-hand-sparkles"></i>
+            </div>
+            <div class="step-number">1</div>
+            <h4>Vệ sinh da</h4>
+            <p>Rửa sạch và lau khô vùng da cần điều trị trước khi bôi kem.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-prescription-bottle-alt"></i>
+            </div>
+            <div class="step-number">2</div>
+            <h4>Bôi kem</h4>
+            <p>
+              Lấy một lượng kem vừa đủ bôi lên tổn thương và vùng da xung quanh
+              2-5mm.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-hand-paper"></i>
+            </div>
+            <div class="step-number">3</div>
+            <h4>Massage nhẹ</h4>
+            <p>Massage nhẹ nhàng cho kem thấm đều, để khô tự nhiên.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-hand-rock"></i>
+            </div>
+            <div class="step-number">4</div>
+            <h4>Rửa tay</h4>
+            <p>
+              Rửa tay kỹ sau khi bôi kem để tránh lây lan sang vùng da lành.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="step-number">5</div>
+            <h4>Tuân thủ lịch trình</h4>
+            <p>
+              Thực hiện đúng tần suất và thời gian điều trị theo chỉ định của
+              bác sĩ.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <div class="step-number">6</div>
+            <h4>Theo dõi định kỳ</h4>
+            <p>
+              Tái khám đúng hẹn để đánh giá hiệu quả và điều chỉnh phác đồ nếu
+              cần.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2>So sánh chi tiết Imiquimod và 5-Fluorouracil</h2>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Imiquimod</th>
+              <th>5-Fluorouracil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cơ chế tác dụng</td>
+              <td>Kích thích miễn dịch</td>
+              <td>Ức chế tổng hợp DNA/RNA</td>
+            </tr>
+            <tr>
+              <td>Tần suất sử dụng</td>
+              <td>2-3 lần/tuần</td>
+              <td>1-2 lần/ngày</td>
+            </tr>
+            <tr>
+              <td>Thời gian điều trị</td>
+              <td>8-16 tuần</td>
+              <td>2-6 tuần</td>
+            </tr>
+            <tr>
+              <td>Tỷ lệ thành công</td>
+              <td>85-90%</td>
+              <td>80-85%</td>
+            </tr>
+            <tr>
+              <td>Tác dụng phải thường gặp</td>
+              <td>Đỏ, ngứa, kích ứng tại chỗ</td>
+              <td>Đỏ, bong vảy, đau rát</td>
+            </tr>
+            <tr>
+              <td>Lợi ích bổ sung</td>
+              <td>Có tác dụng dự phòng tái phát</td>
+              <td>Hiệu quả nhanh</td>
+            </tr>
+            <tr>
+              <td>Chi phí</td>
+              <td>Cao hơn</td>
+              <td>Thấp hơn</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="glass-card side-effects">
+        <h2>Tác dụng phụ và cách quản lý</h2>
+        <p>Các tác dụng phụ thường gặp và mức độ nghiêm trọng:</p>
+
+        <div class="effects-grid">
+          <div class="effect-card">
+            <div class="effect-icon imiquimod-effect">
+              <i class="fas fa-redo"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Đỏ da và phù nề</h4>
+            <p>Xuất hiện ở 70-80% bệnh nhân, thường tự hết sau ngừng thuốc</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon fluorouracil-effect">
+              <i class="fas fa-temperature-high"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Bong vảy và loét</h4>
+            <p>Đặc biệt với 5-FU, cần chăm sóc vết thương cẩn thận</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon imiquimod-effect">
+              <i class="fas fa-itch"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ</div>
+            <h4>Ngứa và khó chịu</h4>
+            <p>Có thể dùng kem dưỡng ẩm để giảm triệu chứng</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon fluorouracil-effect">
+              <i class="fas fa-burn"></i>
+            </div>
+            <div class="effect-severity moderate">Trung bình</div>
+            <h4>Đau rát</h4>
+            <p>Thường gặp với 5-FU, có thể giảm tần suất bôi</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon imiquimod-effect">
+              <i class="fas fa-head-side-virus"></i>
+            </div>
+            <div class="effect-severity mild">Nhẹ</div>
+            <h4>Triệu chứng toàn thân</h4>
+            <p>Đau đầu, mệt mỏi, sốt nhẹ (hiếm gặp)</p>
+          </div>
+
+          <div class="effect-card">
+            <div class="effect-icon fluorouracil-effect">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="effect-severity severe">Nghiêm trọng</div>
+            <h4>Tăng nhạy cảm ánh sáng</h4>
+            <p>Tránh ánh nắng trực tiếp trong quá trình điều trị</p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Lưu ý quan trọng:</strong> Hầu hết tác dụng phụ là tạm thời
+            và sẽ biến mất sau khi ngừng thuốc. Cần thông báo ngay cho bác sĩ
+            nếu có phản ứng nghiêm trọng.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card success-rates">
+        <h2>Hiệu quả điều trị</h2>
+        <p>
+          Các nghiên cứu lâm sàng cho thấy tỷ lệ thành công ấn tượng của cả hai
+          liệu pháp:
+        </p>
+
+        <div class="rates-container">
+          <div class="rate-card">
+            <div class="rate-number">90%</div>
+            <div class="rate-desc">
+              Tỷ lệ thành công của Imiquimod với ung thư tế bào đáy nông
+            </div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number">85%</div>
+            <div class="rate-desc">
+              Tỷ lệ thành công của 5-FU với dày sừng quang hóa
+            </div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number">75-80%</div>
+            <div class="rate-desc">Tỷ lệ thành công với bệnh Bowen</div>
+          </div>
+
+          <div class="rate-card">
+            <div class="rate-number">>95%</div>
+            <div class="rate-desc">Bệnh nhân hài lòng với kết quả thẩm mỹ</div>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Kết quả lâu dài:</strong> Cả hai liệu pháp đều cho thấy tỷ
+            lệ tái phát thấp (5-10% trong 5 năm) và đặc biệt hiệu quả trong việc
+            bảo tồn thẩm mỹ so với phẫu thuật.
+          </p>
+        </div>
+      </section>
+
+      <section class="glass-card" style="text-align: center">
+        <h2>Lựa chọn điều trị thông minh</h2>
+        <p>
+          Imiquimod và 5-Fluorouracil đại diện cho bước tiến quan trọng trong
+          điều trị ung thư da không phẫu thuật. Việc lựa chọn giữa hai liệu pháp
+          phụ thuộc vào loại tổn thương, vị trí, kích thước và đặc điểm cá nhân
+          của bệnh nhân.
+        </p>
+        <p>
+          Hãy tham khảo ý kiến bác sĩ da liễu để được tư vấn phác đồ điều trị
+          phù hợp nhất với tình trạng của bạn.
+        </p>
+
+        <a href="/" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Quay về trang chủ
+        </a>
+      </section>
+
+      <footer class="glass-card">
+        <p>
+          Bài viết được tổng hợp từ các nguồn tin cậy về da liễu và điều trị ung
+          thư da.
+        </p>
+        <p>Nguồn tham khảo: <a href="#" class="source-link">#</a></p>
+        <p style="margin-top: 15px">
+          &copy; 2025 - Kiến thức Y khoa | Điều trị Ung thư Da
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm hiệu ứng cho các card
+      document.addEventListener("DOMContentLoaded", function () {
+        const drugCards = document.querySelectorAll(".drug-card");
+        const rateCards = document.querySelectorAll(".rate-card");
+
+        drugCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        rateCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-8px)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
